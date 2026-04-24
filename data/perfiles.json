@@ -1,0 +1,56 @@
+[
+  {
+    "nombre": "Conservador",
+    "min": 0,
+    "max": 5,
+    "rendimientoAnual": 0.04,
+    "descripcion": "Busca preservar capital, reducir volatilidad y mantener alta previsibilidad.",
+    "cartera": [
+      { "categoria": "Money Market / liquidez", "porcentaje": 35 },
+      { "categoria": "Renta fija corta", "porcentaje": 40 },
+      { "categoria": "Bonos dólar / cobertura", "porcentaje": 15 },
+      { "categoria": "Fondos balanceados", "porcentaje": 10 }
+    ],
+    "recomendaciones": [
+      "Priorizar instrumentos simples y líquidos.",
+      "Evitar concentrar todo el capital en activos de alta volatilidad.",
+      "Revisar la cartera cada tres o seis meses."
+    ]
+  },
+  {
+    "nombre": "Moderado",
+    "min": 6,
+    "max": 8,
+    "rendimientoAnual": 0.075,
+    "descripcion": "Busca equilibrio entre estabilidad, renta y crecimiento patrimonial.",
+    "cartera": [
+      { "categoria": "Renta fija", "porcentaje": 35 },
+      { "categoria": "Fondos balanceados", "porcentaje": 25 },
+      { "categoria": "CEDEARs / ETF", "porcentaje": 25 },
+      { "categoria": "Liquidez táctica", "porcentaje": 15 }
+    ],
+    "recomendaciones": [
+      "Diversificar por moneda, plazo y tipo de instrumento.",
+      "Mantener liquidez para oportunidades o imprevistos.",
+      "Usar objetivos concretos para definir el horizonte."
+    ]
+  },
+  {
+    "nombre": "Agresivo",
+    "min": 9,
+    "max": 20,
+    "rendimientoAnual": 0.11,
+    "descripcion": "Busca crecimiento de largo plazo y acepta mayor volatilidad temporal.",
+    "cartera": [
+      { "categoria": "CEDEARs / ETF", "porcentaje": 45 },
+      { "categoria": "Acciones / renta variable", "porcentaje": 25 },
+      { "categoria": "Renta fija estratégica", "porcentaje": 20 },
+      { "categoria": "Liquidez", "porcentaje": 10 }
+    ],
+    "recomendaciones": [
+      "Invertir con horizonte largo y disciplina de seguimiento.",
+      "Evitar vender por movimientos puntuales de mercado.",
+      "Controlar la concentración por sector o emisor."
+    ]
+  }
+]

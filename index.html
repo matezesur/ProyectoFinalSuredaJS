@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sureda Invest | Simulador de Perfil Inversor</title>
+  <meta name="description" content="Simulador interactivo de perfil inversor y cartera modelo.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Sureda Invest">
+        <span class="brand__mark">SI</span>
+        <span class="brand__text">Sureda Invest</span>
+      </a>
+      <button class="nav__toggle" id="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <div class="nav__links" id="menu-principal">
+        <a href="#simulador">Simulador</a>
+        <a href="#instrumentos">Instrumentos</a>
+        <a href="#historial">Historial</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero container">
+      <div class="hero__content">
+        <p class="eyebrow">Proyecto Final JavaScript</p>
+        <h1>Simulador de perfil inversor y propuesta de cartera</h1>
+        <p class="hero__lead">
+          Completá los datos, calculá tu perfil y obtené una cartera modelo según objetivo,
+          horizonte, experiencia, liquidez y tolerancia al riesgo.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#simulador">Comenzar simulación</a>
+          <a class="btn btn--ghost" href="#instrumentos">Ver instrumentos</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Resumen del simulador">
+        <span class="hero-card__label">Flujo completo</span>
+        <ul>
+          <li>Formulario interactivo</li>
+          <li>Cálculo automático</li>
+          <li>Cartera sugerida</li>
+          <li>Historial guardado</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="section container" id="simulador">
+      <div class="section__heading">
+        <p class="eyebrow">Paso 1</p>
+        <h2>Datos para la simulación</h2>
+        <p>Los campos vienen precargados para facilitar la corrección, pero podés modificarlos.</p>
+      </div>
+
+      <div class="layout">
+        <form class="card form" id="form-simulador" novalidate>
+          <div class="form__grid">
+            <label>
+              Nombre
+              <input type="text" id="nombre" value="Matías" minlength="2" required>
+            </label>
+
+            <label>
+              Edad
+              <input type="number" id="edad" value="37" min="18" max="99" required>
+            </label>
+
+            <label>
+              Capital inicial en USD
+              <input type="number" id="capital" value="10000" min="100" step="100" required>
+            </label>
+
+            <label>
+              Aporte mensual en USD
+              <input type="number" id="aporte" value="250" min="0" step="50" required>
+            </label>
+
+            <label>
+              Horizonte
+              <select id="horizonte" required>
+                <option value="1">Corto plazo: 0 a 2 años</option>
+                <option value="2" selected>Mediano plazo: 3 a 5 años</option>
+                <option value="3">Largo plazo: más de 5 años</option>
+              </select>
+            </label>
+
+            <label>
+              Objetivo principal
+              <select id="objetivo" required>
+                <option value="1">Cuidar capital</option>
+                <option value="2" selected>Generar renta</option>
+                <option value="3">Crecer patrimonialmente</option>
+              </select>
+            </label>
+
+            <label>
+              Tolerancia al riesgo
+              <select id="tolerancia" required>
+                <option value="1">Baja</option>
+                <option value="2" selected>Media</option>
+                <option value="3">Alta</option>
+              </select>
+            </label>
+
+            <label>
+              Experiencia invirtiendo
+              <select id="experiencia" required>
+                <option value="1">Inicial</option>
+                <option value="2" selected>Intermedia</option>
+                <option value="3">Avanzada</option>
+              </select>
+            </label>
+          </div>
+
+          <fieldset class="radio-group">
+            <legend>¿Necesitás liquidez importante en el corto plazo?</legend>
+            <label><input type="radio" name="liquidez" value="si"> Sí</label>
+            <label><input type="radio" name="liquidez" value="no" checked> No</label>
+          </fieldset>
+
+          <div class="form__actions">
+            <button class="btn btn--primary" type="submit">Calcular propuesta</button>
+            <button class="btn btn--secondary" id="btn-limpiar" type="button">Limpiar formulario</button>
+          </div>
+        </form>
+
+        <article class="card result" id="resultado" aria-live="polite">
+          <div class="empty-state">
+            <h3>Resultado pendiente</h3>
+            <p>Completá la simulación para ver el perfil, la cartera sugerida y la proyección.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="instrumentos">
+      <div class="section__heading">
+        <p class="eyebrow">Paso 2</p>
+        <h2>Instrumentos disponibles</h2>
+        <p>Estos datos se cargan desde archivos JSON mediante Fetch.</p>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="buscador-instrumentos" placeholder="Buscar por nombre, categoría o moneda...">
+        <select id="filtro-riesgo" aria-label="Filtrar por riesgo">
+          <option value="todos">Todos los riesgos</option>
+          <option value="Bajo">Riesgo bajo</option>
+          <option value="Medio">Riesgo medio</option>
+          <option value="Alto">Riesgo alto</option>
+        </select>
+      </div>
+      <div class="cards-grid" id="lista-instrumentos"></div>
+    </section>
+
+    <section class="section container" id="historial">
+      <div class="section__heading section__heading--inline">
+        <div>
+          <p class="eyebrow">Paso 3</p>
+          <h2>Historial de simulaciones</h2>
+          <p>Las simulaciones quedan guardadas en el navegador mediante localStorage.</p>
+        </div>
+        <button class="btn btn--danger" id="btn-borrar-historial" type="button">Borrar historial</button>
+      </div>
+      <div class="history" id="historial-simulaciones"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Simulador educativo. No constituye recomendación individual de inversión.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

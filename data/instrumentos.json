@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "nombre": "Fondo Money Market",
+    "categoria": "Liquidez",
+    "riesgo": "Bajo",
+    "moneda": "ARS",
+    "plazo": "Inmediato",
+    "descripcion": "Alternativa de muy corto plazo para administrar liquidez diaria."
+  },
+  {
+    "id": 2,
+    "nombre": "Fondo de Renta Fija Corta",
+    "categoria": "Renta fija",
+    "riesgo": "Bajo",
+    "moneda": "ARS",
+    "plazo": "Corto",
+    "descripcion": "Busca rendimiento conservador con instrumentos de baja duración."
+  },
+  {
+    "id": 3,
+    "nombre": "Bonos dólar linked",
+    "categoria": "Cobertura",
+    "riesgo": "Medio",
+    "moneda": "USD linked",
+    "plazo": "Mediano",
+    "descripcion": "Instrumentos orientados a cubrir parte del capital frente al tipo de cambio."
+  },
+  {
+    "id": 4,
+    "nombre": "Fondos balanceados",
+    "categoria": "Mixto",
+    "riesgo": "Medio",
+    "moneda": "ARS / USD",
+    "plazo": "Mediano",
+    "descripcion": "Combinan distintos activos para buscar equilibrio entre riesgo y retorno."
+  },
+  {
+    "id": 5,
+    "nombre": "CEDEARs diversificados",
+    "categoria": "Renta variable",
+    "riesgo": "Alto",
+    "moneda": "ARS con referencia USD",
+    "plazo": "Largo",
+    "descripcion": "Exposición a empresas internacionales con mayor volatilidad esperada."
+  },
+  {
+    "id": 6,
+    "nombre": "ETF globales",
+    "categoria": "Renta variable global",
+    "riesgo": "Alto",
+    "moneda": "USD",
+    "plazo": "Largo",
+    "descripcion": "Permiten diversificar por mercados, sectores y regiones."
+  }
+]
